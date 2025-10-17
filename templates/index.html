@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Watchlist System</title>
+</head>
+<body>
+    <h1>Movie Watchlist System</h1>
+
+    <form action="/add_movie" method="POST">
+        <h2>Add a Movie</h2>
+        <label for="title">Movie Title:</label><br>
+        <input type="text" id="title" name="title" required><br><br>
+
+        <label for="genre">Genre:</label><br>
+        <input type="text" id="genre" name="genre" required><br><br>
+
+        <label for="watched">Watched Status:</label><br>
+        <select id="watched" name="watched" required>
+            <option value="Not Watched">Not Watched</option>
+            <option value="Watched">Watched</option>
+        </select><br><br>
+
+        <label for="rating">Personal Rating:</label><br>
+        <input type="number" id="rating" name="rating" min="1" max="10" required><br><br>
+
+        <input type="submit" value="Add Movie">
+    </form>
+
+    <h2>Your Movie List</h2>
+    <ul id="movie-list">
+        <!-- List of Movies will appear here -->
+        {% for movie in movies %}
+            <li>
+                <strong>{{ movie.title }}</strong> ({{ movie.genre }}) - Watched: {{ movie.watched }} - Rating: {{ movie.rating }}
+                <a href="/edit/{{ movie.id }}">Edit</a> |
+                <a href="/delete/{{ movie.id }}">Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
